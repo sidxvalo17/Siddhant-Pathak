@@ -1,0 +1,137 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'steamerisback2@gmail.com';
+    }
+
+    function isValidEmail(val) {
+      return val is string
+        && val.size() >= 3
+        && val.size() <= 160
+        && val.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    function isValidContactMessage(data) {
+      return data.keys().hasAll(['name', 'email', 'subject', 'message', 'status', 'emailStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'email', 'subject', 'message', 'status', 'emailStatus', 'createdAt', 'updatedAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && isValidEmail(data.email)
+        && data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 200
+        && data.message is string && data.message.size() >= 1 && data.message.size() <= 4000
+        && data.status in ['new', 'reviewed', 'resolved']
+        && data.emailStatus in ['pending', 'sent', 'not_connected', 'failed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminAuthSetting(data) {
+      return data.keys().hasAll(['passwordHash', 'algorithm', 'updatedBy', 'updatedAt'])
+        && data.keys().hasOnly(['passwordHash', 'algorithm', 'updatedBy', 'updatedAt'])
+        && data.passwordHash is string && data.passwordHash.size() >= 16 && data.passwordHash.size() <= 300
+        && data.algorithm == 'scrypt'
+        && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidGmailIntegration(data) {
+      return data.keys().hasAll(['email', 'accessToken', 'accessType', 'scopes', 'connected', 'lastStatus', 'connectedAt', 'updatedAt'])
+        && data.keys().hasOnly(['email', 'accessToken', 'accessType', 'scopes', 'connected', 'lastStatus', 'connectedAt', 'updatedAt'])
+        && isValidEmail(data.email)
+        && data.accessToken is string && data.accessToken.size() >= 10 && data.accessToken.size() <= 4096
+        && data.accessType in ['oauth2_client_popup', 'offline']
+        && data.scopes is string && data.scopes.size() >= 1 && data.scopes.size() <= 500
+        && data.connected is bool
+        && data.lastStatus is string && data.lastStatus.size() >= 1 && data.lastStatus.size() <= 200
+        && data.connectedAt is timestamp
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    // Boot connectivity check doc (read-only healthcheck)
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Contact form submissions: public create with strict schema & timestamp enforcement; PII reads/edits/deletes strictly Admin-only
+    match /contact_messages/{messageId} {
+      allow create: if isValidId(messageId)
+        && isValidContactMessage(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow get: if isValidId(messageId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow update: if isValidId(messageId)
+        && isAdmin()
+        && isValidContactMessage(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'email', 'subject', 'message', 'status', 'emailStatus', 'updatedAt']);
+
+      allow delete: if isValidId(messageId) && isAdmin();
+    }
+
+    // Hashed admin passcode settings (strictly Admin-only)
+    match /admin_settings/{settingId} {
+      allow get: if isValidId(settingId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(settingId)
+        && settingId == 'auth'
+        && isAdmin()
+        && isValidAdminAuthSetting(incoming());
+      allow update: if isValidId(settingId)
+        && settingId == 'auth'
+        && isAdmin()
+        && isValidAdminAuthSetting(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['passwordHash', 'algorithm', 'updatedBy', 'updatedAt']);
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    // Gmail OAuth token & live status doc (strictly Admin-only)
+    match /gmail_integration/{docId} {
+      allow get: if isValidId(docId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(docId)
+        && docId == 'current'
+        && isAdmin()
+        && isValidGmailIntegration(incoming())
+        && incoming().connectedAt == request.time;
+      allow update: if isValidId(docId)
+        && docId == 'current'
+        && isAdmin()
+        && isValidGmailIntegration(incoming())
+        && incoming().connectedAt == existing().connectedAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'accessToken', 'accessType', 'scopes', 'connected', 'lastStatus', 'updatedAt']);
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+  }
+}

@@ -195,6 +195,61 @@ footer a{color:var(--gold);text-decoration:none}
   .grid3,.grid2{grid-template-columns:1fr}
   section.block{padding:5rem 0}
 }
+
+/* Admin Console Modal (matches portfolio dark/gold aesthetic) */
+[hidden]{display:none!important}
+.adm-modal{position:fixed;inset:0;z-index:120;background:rgba(10,10,10,.86);backdrop-filter:blur(8px);display:grid;place-items:center;padding:1.25rem;overflow-y:auto}
+.adm-panel{width:min(960px,100%);background:var(--charcoal);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 28px 80px rgba(0,0,0,.75);overflow:hidden;max-height:92vh;display:flex;flex-direction:column}
+.adm-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 1.6rem;border-bottom:1px solid var(--line);background:var(--black)}
+.adm-head h2{font-size:1.75rem;display:flex;align-items:center;gap:.6rem}
+.adm-head-actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.adm-body{padding:1.6rem;overflow-y:auto;display:grid;gap:1.5rem}
+.adm-card{background:var(--black);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem 1.5rem;display:grid;gap:1rem}
+.adm-card-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.adm-card h3{font-size:1.45rem;color:var(--offwhite)}
+.adm-sub{color:var(--muted);font-size:.93rem}
+.adm-pill{display:inline-flex;align-items:center;padding:.25rem .7rem;border-radius:999px;font-size:.78rem;font-weight:600;letter-spacing:.02em;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--offwhite)}
+.adm-pill.ok{border-color:rgba(104,211,145,.45);color:#86efac;background:rgba(34,197,94,.12)}
+.adm-pill.warn{border-color:rgba(197,164,109,.55);color:var(--gold);background:rgba(197,164,109,.12)}
+.adm-pill.err{border-color:rgba(248,113,113,.5);color:#fca5a5;background:rgba(239,68,68,.12)}
+.adm-pill.muted{color:var(--muted)}
+.adm-btn-sm{background:transparent;color:var(--offwhite);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font:500 .88rem var(--sans);cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.adm-btn-sm:hover:not(:disabled){border-color:var(--gold);color:var(--gold);background:rgba(197,164,109,.08)}
+.adm-btn-sm.solid{background:var(--gold);color:var(--black);border-color:var(--gold);font-weight:600}
+.adm-btn-sm.solid:hover:not(:disabled){background:var(--offwhite);border-color:var(--offwhite);color:var(--black)}
+.adm-btn-sm.danger:hover:not(:disabled){border-color:#f87171;color:#fca5a5;background:rgba(239,68,68,.1)}
+.adm-btn-sm:disabled{opacity:.45;cursor:not-allowed}
+.adm-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+@media (max-width:720px){.adm-grid2{grid-template-columns:1fr}}
+.adm-login-box{max-width:440px;margin:1rem auto;width:100%}
+.adm-form-inline{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+.adm-form-inline input{flex:1;min-width:180px}
+.admin-status-note{font-size:.9rem;min-height:1.3em}
+.admin-status-note.ok{color:var(--gold)}
+.admin-status-note.err{color:#fca5a5}
+.admin-status-note.muted{color:var(--muted)}
+.adm-records{display:grid;gap:.85rem}
+.adm-record{border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:1rem 1.15rem;background:rgba(255,255,255,.02);display:grid;gap:.65rem}
+.adm-record-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;flex-wrap:wrap}
+.adm-record-meta{color:var(--muted);font-size:.86rem;margin-top:.2rem}
+.adm-record-badges{display:flex;gap:.45rem;flex-wrap:wrap}
+.adm-record-msg{color:var(--muted);font-size:.94rem;white-space:pre-wrap;word-break:break-word}
+.adm-record-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.adm-empty{color:var(--muted);font-size:.95rem;padding:1rem 0}
+.adm-drawer{border:1px solid var(--gold);border-radius:10px;padding:1.2rem;background:#161616;display:grid;gap:.85rem}
+.adm-drawer dl{margin:0;display:grid;gap:.55rem}
+.adm-drawer dt{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.adm-drawer dd{margin:0;color:var(--offwhite);white-space:pre-wrap;word-break:break-word}
+.adm-drawer select{font:inherit;color:var(--offwhite);background:var(--black);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:.65rem .9rem}
+.adm-confirm-overlay{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:1.25rem}
+.adm-confirm-card{width:min(430px,100%);background:var(--charcoal);border:1px solid var(--gold);border-radius:var(--radius);padding:1.5rem;display:grid;gap:1rem;box-shadow:0 24px 60px rgba(0,0,0,.7)}
+
+/* Official Google Sign-In Button */
+.gsi-material-button{user-select:none;-webkit-user-select:none;background-color:#fff;background-image:none;border:1px solid #747775;border-radius:20px;box-sizing:border-box;color:#1f1f1f;cursor:pointer;font-family:"Hanken Grotesk",Roboto,arial,sans-serif;font-size:14px;height:40px;letter-spacing:.25px;outline:none;overflow:hidden;padding:0 14px;position:relative;text-align:center;transition:background-color .218s,border-color .218s,box-shadow .218s;vertical-align:middle;white-space:nowrap;width:auto;max-width:400px;min-width:min-content;display:inline-flex;align-items:center}
+.gsi-material-button .gsi-material-button-icon{height:20px;margin-right:10px;min-width:20px;width:20px}
+.gsi-material-button .gsi-material-button-content-wrapper{display:flex;align-items:center;flex-direction:row;flex-wrap:nowrap;height:100%;justify-content:center;position:relative;width:100%}
+.gsi-material-button .gsi-material-button-contents{flex-grow:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.gsi-material-button:hover{box-shadow:0 1px 2px 0 rgba(60,64,67,.30),0 1px 3px 1px rgba(60,64,67,.15);background-color:#f8fafd}
 </style>
 </head>
 <body>
@@ -224,6 +279,7 @@ footer a{color:var(--gold);text-decoration:none}
         <li><a href="#proficiency">Proficiency</a></li>
         <li><a href="#achievements">Achievements</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a href="#admin" id="open-admin-btn">Admin</a></li>
       </ul>
     </nav>
   </div>
@@ -344,7 +400,7 @@ footer a{color:var(--gold);text-decoration:none}
         <label>Subject<input type="text" name="subject" placeholder="What is this about?" required></label>
         <label>Message<textarea name="message" placeholder="Tell me about your idea or project" required></textarea></label>
         <button class="btn solid" type="submit" style="justify-self:start">Send Message</button>
-        <p class="note" id="note" role="status">This is a front-end demo form. Messages are not sent or stored.</p>
+        <p class="note" id="note" role="status"></p>
       </form>
     </div>
   </section>
@@ -363,6 +419,161 @@ footer a{color:var(--gold);text-decoration:none}
   </div>
 </footer>
 
+<div class="adm-modal" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title" hidden>
+  <div class="adm-panel">
+    <div class="adm-head">
+      <h2 id="admin-modal-title"><svg class="ic" style="color:var(--gold)"><use href="#i-aperture"/></svg>Admin Console</h2>
+      <div class="adm-head-actions">
+        <button type="button" class="adm-btn-sm" id="admin-logout-btn">Lock Console</button>
+        <button type="button" class="adm-btn-sm" id="close-admin-btn">Close</button>
+      </div>
+    </div>
+
+    <div class="adm-body" id="admin-login-view">
+      <div class="adm-card adm-login-box">
+        <h3>Admin Authentication</h3>
+        <p class="adm-sub">Enter the administrator passcode to access database records and live Gmail integration controls.</p>
+        <form id="admin-login-form" style="padding:0;border:0;background:transparent;box-shadow:none" novalidate>
+          <label>Admin Password
+            <input type="password" id="admin-password-input" autocomplete="current-password" placeholder="Enter admin password" required>
+          </label>
+          <button type="submit" class="btn solid" style="justify-self:start">Unlock Admin Console</button>
+          <p class="admin-status-note muted" id="admin-login-feedback" role="status"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="adm-body" id="admin-console-view" hidden>
+      <p class="admin-status-note muted" id="console-feedback" role="status"></p>
+
+      <div class="adm-grid2">
+        <section class="adm-card" aria-label="Gmail Live Integration">
+          <div class="adm-card-head">
+            <h3>Gmail Integration</h3>
+            <span class="adm-pill muted" id="gmail-live-badge">Checking...</span>
+          </div>
+          <p class="adm-sub" id="gmail-live-detail">Verifying live connection with Gmail API...</p>
+          <p class="adm-sub" id="google-user-label">Not signed in with Google</p>
+          <div class="adm-record-actions">
+            <button type="button" class="gsi-material-button js-google-signin" id="gmail-connect-btn">
+              <div class="gsi-material-button-state"></div>
+              <div class="gsi-material-button-content-wrapper">
+                <div class="gsi-material-button-icon">
+                  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display:block">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                  </svg>
+                </div>
+                <span class="gsi-material-button-contents">Sign in with Google</span>
+              </div>
+            </button>
+            <button type="button" class="adm-btn-sm" id="gmail-refresh-btn">Refresh Status</button>
+            <button type="button" class="adm-btn-sm solid" id="gmail-test-email-btn" disabled>Send Test Email</button>
+            <button type="button" class="adm-btn-sm danger" id="gmail-disconnect-btn" disabled>Disconnect</button>
+          </div>
+        </section>
+
+        <section class="adm-card" aria-label="Database & Auth Status">
+          <div class="adm-card-head">
+            <h3>Database &amp; Security</h3>
+            <span class="adm-pill muted" id="db-health-badge">Checking...</span>
+          </div>
+          <p class="adm-sub" id="db-health-detail">Checking live Firestore connectivity...</p>
+          <div class="adm-record-badges">
+            <span class="adm-pill muted" id="auth-db-badge">Password Auth Ready</span>
+          </div>
+          <form id="admin-update-password-form" class="adm-form-inline" style="padding:0;border:0;background:transparent;box-shadow:none">
+            <input type="password" id="new-admin-password" placeholder="New admin password (min 4 chars)" minlength="4" maxlength="128" required>
+            <button type="submit" class="adm-btn-sm">Update Password</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="adm-card" aria-label="Contact Submissions Database">
+        <div class="adm-card-head">
+          <div>
+            <h3>Database Records</h3>
+            <p class="adm-sub" id="records-count">Loading records...</p>
+          </div>
+          <button type="button" class="adm-btn-sm" id="records-refresh-btn">Refresh Records</button>
+        </div>
+
+        <div id="records-auth-gate" class="adm-drawer" hidden>
+          <p class="adm-sub">Sign in with your authorized Google account (<strong>steamerisback2@gmail.com</strong>) to view, edit, and delete protected database records.</p>
+          <div>
+            <button type="button" class="gsi-material-button js-google-signin">
+              <div class="gsi-material-button-state"></div>
+              <div class="gsi-material-button-content-wrapper">
+                <div class="gsi-material-button-icon">
+                  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display:block">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+                  </svg>
+                </div>
+                <span class="gsi-material-button-contents">Sign in with Google</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div id="record-detail-box" class="adm-drawer" hidden>
+          <div class="adm-card-head">
+            <h3>Record Details</h3>
+            <button type="button" class="adm-btn-sm" id="close-detail-btn">Close</button>
+          </div>
+          <dl>
+            <dt>Record ID</dt><dd id="detail-id"></dd>
+            <dt>Sender Name</dt><dd id="detail-name"></dd>
+            <dt>Sender Email</dt><dd id="detail-email"></dd>
+            <dt>Subject</dt><dd id="detail-subject"></dd>
+            <dt>Status</dt><dd id="detail-status"></dd>
+            <dt>Created</dt><dd id="detail-created"></dd>
+            <dt>Message</dt><dd id="detail-message"></dd>
+          </dl>
+        </div>
+
+        <div id="record-edit-box" class="adm-drawer" hidden>
+          <div class="adm-card-head">
+            <h3>Edit Record</h3>
+            <button type="button" class="adm-btn-sm" id="cancel-edit-btn">Cancel</button>
+          </div>
+          <form id="record-edit-form" style="padding:0;border:0;background:transparent;box-shadow:none">
+            <label>Full Name<input type="text" id="edit-name" maxlength="120" required></label>
+            <label>Email Address<input type="email" id="edit-email" maxlength="160" required></label>
+            <label>Subject<input type="text" id="edit-subject" maxlength="200" required></label>
+            <label>Status
+              <select id="edit-status">
+                <option value="new">new</option>
+                <option value="reviewed">reviewed</option>
+                <option value="resolved">resolved</option>
+              </select>
+            </label>
+            <label>Message<textarea id="edit-message" maxlength="4000" required></textarea></label>
+            <button type="submit" class="adm-btn-sm solid" style="justify-self:start">Save Changes</button>
+          </form>
+        </div>
+
+        <div id="records-list" class="adm-records"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="adm-confirm-overlay" id="adm-confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="adm-confirm-title" hidden>
+  <div class="adm-confirm-card">
+    <h3 id="adm-confirm-title">Confirm Action</h3>
+    <p class="adm-sub" id="adm-confirm-msg"></p>
+    <div class="adm-record-actions" style="justify-content:flex-end">
+      <button type="button" class="adm-btn-sm" id="adm-confirm-cancel">Cancel</button>
+      <button type="button" class="adm-btn-sm solid" id="adm-confirm-proceed">Confirm</button>
+    </div>
+  </div>
+</div>
+
 <script>
   var reel = document.getElementById('reel');
   if (reel && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { reel.removeAttribute('autoplay'); reel.pause(); reel.controls = true; }
@@ -373,14 +584,7 @@ footer a{color:var(--gold);text-decoration:none}
     btn.setAttribute('aria-expanded', open);
   });
   menu.addEventListener('click', function(e){ if(e.target.tagName === 'A'){ menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); }});
-  var form = document.getElementById('contact-form'), note = document.getElementById('note');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(!form.checkValidity()){ note.className = 'note'; note.textContent = 'Please fill in every field with a valid email address.'; form.reportValidity(); return; }
-    note.className = 'note ok';
-    note.textContent = 'Thanks for trying the form. This is a static demo, so nothing was sent or saved.';
-    form.reset();
-  });
 </script>
+<script type="module" src="/public/client.js"></script>
 </body>
 </html>

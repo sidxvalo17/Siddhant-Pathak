@@ -1,0 +1,23 @@
+{
+  "name": "siddhant-pathak-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:client": "esbuild src/client.ts --bundle --format=esm --platform=browser --outfile=public/client.js --minify",
+    "dev": "npm run build:client && node server.js",
+    "start": "node server.js",
+    "build": "npm run build:client && tsc --noEmit && node --check server.js",
+    "lint": "tsc --noEmit && node --check server.js && eslint firestore.rules"
+  },
+  "dependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "express": "^4.21.2",
+    "firebase": "^13.4.0",
+    "typescript": "^7.0.2"
+  }
+}
